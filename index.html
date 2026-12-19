@@ -19,6 +19,7 @@ body{margin:0;background:var(--hatch-widget-bg);font-family:system-ui,-apple-sys
  background:linear-gradient(120deg,#0b5fa5 0%,#00a19a 55%,#7ac142 100%);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .hero .t1{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
 .hero .t2{font-size:27px;font-weight:900;line-height:1.1}
+.hero .dld{font-size:13px;font-weight:700;font-style:italic;letter-spacing:.22em;opacity:.92;margin-top:3px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
 .num{appearance:none;border:none;color:#fff;border-radius:20px;padding:20px 0 16px;font-size:36px;font-weight:900;cursor:pointer;line-height:1;
  box-shadow:0 5px 14px rgba(0,0,0,.20);position:relative;overflow:hidden}
@@ -84,7 +85,7 @@ function autoPeriod(now){
 function render(){
  const app=document.getElementById("app");
  if(!state.line){
-  app.innerHTML='<div class="hero"><div class="t1">Busitalia Campania</div><div class="t2">Linee di Pagani</div></div>'
+  app.innerHTML='<div class="hero"><div class="t2">LINEE DI PAGANI</div><div class="dld">DLD</div></div>'
    +'<div class="grid">'+LINES.map(n=>'<button class="num" style="background:'+colorOf(n)+'" data-line="'+n+'">'+n+'<small>LINEA</small></button>').join("")+'</div>';
   app.querySelectorAll("[data-line]").forEach(b=>b.onclick=()=>{state.line=b.dataset.line;save();render();});
   return;
