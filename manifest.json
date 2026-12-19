@@ -1,0 +1,9 @@
+{
+  "name": "Linee di Pagani",
+  "short_name": "Linee Pagani",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#0b5fa5",
+  "icons": []
+}
