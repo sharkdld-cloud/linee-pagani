@@ -17,12 +17,12 @@
       "type": "image/png"
     }
   ],
-  "id": "./",
+  "id": "/linee-pagani/",
   "lang": "it",
   "name": "Linee di Pagani",
   "prefer_related_applications": false,
-  "scope": "./",
+  "scope": "/linee-pagani/",
   "short_name": "Linee Pagani",
-  "start_url": "./",
+  "start_url": "/linee-pagani/",
   "theme_color": "#0b5fa5"
 }
