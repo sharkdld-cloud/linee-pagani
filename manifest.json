@@ -1,23 +1,28 @@
 {
-  "name": "Linee di Pagani",
-  "short_name": "Linee Pagani",
-  "start_url": ".",
-  "scope": ".",
-  "display": "standalone",
   "background_color": "#f4f6f8",
-  "theme_color": "#0b5fa5",
+  "description": "Orari delle linee del deposito di Pagani, periodo automatico.",
+  "dir": "ltr",
+  "display": "standalone",
   "icons": [
     {
-      "src": "icon-192.png",
+      "purpose": "any maskable",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "src": "icon-192.png",
+      "type": "image/png"
     },
     {
-      "src": "icon-512.png",
+      "purpose": "any maskable",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "src": "icon-512.png",
+      "type": "image/png"
     }
-  ]
+  ],
+  "id": "./",
+  "lang": "it",
+  "name": "Linee di Pagani",
+  "prefer_related_applications": false,
+  "scope": "./",
+  "short_name": "Linee Pagani",
+  "start_url": "./",
+  "theme_color": "#0b5fa5"
 }
