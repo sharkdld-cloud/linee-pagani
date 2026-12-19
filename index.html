@@ -77,6 +77,8 @@ function colorOf(n){return COLORS[LINES.indexOf(n)%COLORS.length];}
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da);}
 function autoPeriod(now){
  const y=now.getFullYear(),mo=now.getMonth()+1,d=now.getDate(),dow=now.getDay();
+ const ymd=y*10000+mo*100+d;
+ if([20261224,20261225,20261231,20270101].includes(ymd))return"Sospeso";
  const hol=[[1,1],[1,6],[4,25],[5,1],[6,2],[8,15],[11,1],[12,8],[12,25],[12,26]];
  const em=easter(y);em.setDate(em.getDate()+1);
  if(dow===0||hol.some(h=>h[0]===mo&&h[1]===d)||(now.getMonth()===em.getMonth()&&d===em.getDate()))return"Festivo";
@@ -103,11 +105,14 @@ function render(){
   bindDate(app); return;
  }
  const period=autoPeriod(selDate());
- const cards=(DATA[state.line]&&DATA[state.line][period])||[];
+ let cards=(DATA[state.line]&&DATA[state.line][period])||[];
+ const sd0=selDate(), ymd0=sd0.getFullYear()*10000+(sd0.getMonth()+1)*100+sd0.getDate();
+ const uniClosed=['81','82','83','84'].includes(state.line)&&ymd0>=20261228&&ymd0<=20261231;
+ if(period==='Sospeso'||uniClosed)cards=[];
  let h='<div class="head"><button class="back" id="back">‹ Linee</button><div class="badge" style="background:'+colorOf(state.line)+'">'+esc(state.line)+'</div></div>';
  const sd=selDate();h+='<div class="today">'+esc(sd.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))+' · '+esc(period)+' · automatico</div>';h+=dateBar();
  if(cards.length>1){const d=state.dir||0;h+='<div class="toggle"><button data-dir="0" class="'+(d===0?'on':'')+'">Andata</button><button data-dir="1" class="'+(d===1?'on':'')+'">Ritorno</button></div>';}
- if(!cards.length)h+='<div class="empty">Nessuna corsa in questo giorno.</div>';
+ if(!cards.length)h+='<div class="empty">'+(period==='Sospeso'?'Servizio sospeso in questo giorno.':uniClosed?'Università chiusa: nessuna corsa in questo giorno.':'Nessuna corsa in questo giorno.')+'</div>';
  cards.forEach((c,i)=>{ if(cards.length>1&&i!==(state.dir||0))return;
   const dir=cards.length>1?(i===0?"Andata":"Ritorno"):"Circolare";
   h+='<div class="card'+(i>0?" ret":"")+'"><div class="dir">'+dir+'</div>'
