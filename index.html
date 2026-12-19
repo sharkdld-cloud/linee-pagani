@@ -21,7 +21,8 @@ body{margin:0;background:var(--hatch-widget-bg);font-family:system-ui,-apple-sys
  background:linear-gradient(120deg,#0b5fa5 0%,#00a19a 55%,#7ac142 100%);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .hero .t1{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
 .hero .t2{font-size:27px;font-weight:900;line-height:1.1}
-.hero .dld{font-size:13px;font-weight:700;font-style:italic;letter-spacing:.22em;opacity:.92;margin-top:3px}
+.hero{position:relative}.hero .dld{position:absolute;top:12px;right:16px;font-size:13px;font-weight:700;font-style:italic;letter-spacing:.22em;opacity:.92}
+.toggle{display:flex;gap:10px;margin:0 0 12px}.toggle button{flex:1;padding:15px;border:0;border-radius:16px;font-size:19px;font-weight:900;background:#e3e9ef;color:#5b6b78}.toggle button.on{background:#0b5fa5;color:#fff;box-shadow:0 6px 16px rgba(11,95,165,.35)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
 .num{appearance:none;border:none;color:#fff;border-radius:20px;padding:20px 0 16px;font-size:36px;font-weight:900;cursor:pointer;line-height:1;
  box-shadow:0 5px 14px rgba(0,0,0,.20);position:relative;overflow:hidden}
@@ -89,15 +90,16 @@ function render(){
  if(!state.line){
   app.innerHTML='<div class="hero"><div class="t2">LINEE DI PAGANI</div><div class="dld">DLD</div></div>'
    +'<div class="grid">'+LINES.map(n=>'<button class="num" style="background:'+colorOf(n)+'" data-line="'+n+'">'+n+'<small>LINEA</small></button>').join("")+'</div>';
-  app.querySelectorAll("[data-line]").forEach(b=>b.onclick=()=>{state.line=b.dataset.line;save();render();});
+  app.querySelectorAll("[data-line]").forEach(b=>b.onclick=()=>{state.line=b.dataset.line;state.dir=0;save();render();});
   return;
  }
  const period=autoPeriod(new Date());
  const cards=(DATA[state.line]&&DATA[state.line][period])||[];
  let h='<div class="head"><button class="back" id="back">‹ Linee</button><div class="badge" style="background:'+colorOf(state.line)+'">'+esc(state.line)+'</div></div>';
  h+='<div class="today">Oggi · '+esc(period)+' · automatico</div>';
+ if(cards.length>1){const d=state.dir||0;h+='<div class="toggle"><button data-dir="0" class="'+(d===0?'on':'')+'">Andata</button><button data-dir="1" class="'+(d===1?'on':'')+'">Ritorno</button></div>';}
  if(!cards.length)h+='<div class="empty">Nessuna corsa oggi.</div>';
- cards.forEach((c,i)=>{
+ cards.forEach((c,i)=>{ if(cards.length>1&&i!==(state.dir||0))return;
   const dir=cards.length>1?(i===0?"Andata":"Ritorno"):"Circolare";
   h+='<div class="card'+(i>0?" ret":"")+'"><div class="dir">'+dir+'</div>'
     +'<div class="lab">'+esc(c.from)+' → '+esc(c.to)+'</div>'
@@ -110,6 +112,7 @@ function render(){
  });
  app.innerHTML=h;
  document.getElementById("back").onclick=()=>{state.line=null;save();render();};
+ app.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{state.dir=+b.dataset.dir;save();render();window.scrollTo(0,0);});
 }
 
 render();
